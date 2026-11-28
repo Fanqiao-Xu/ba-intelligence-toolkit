@@ -1153,9 +1153,12 @@ st.sidebar.markdown("---")
 # Demo mode toggle
 demo_mode = st.sidebar.checkbox(
     "Load Demo Data (no API needed)",
+    value=True,
     help="Load pre-computed results for demonstration without API calls.",
 )
-if demo_mode and st.sidebar.button("Load Demo Results"):
+if demo_mode and st.session_state.get("extraction_result") is None:
+    _load_demo_results()
+if st.sidebar.button("Reload Demo Results"):
     _load_demo_results()
 
 st.sidebar.markdown("---")
